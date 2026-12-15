@@ -6,7 +6,7 @@
   ansible.builtin.apt:
     name: "{{ item }}"
     state: present
-    update_cache: yes
+    update_cache: true
   with_items:
     - gnupg
     - apt-transport-https
@@ -17,14 +17,14 @@
 
 - name: Add HTCondor GPGP key
   ansible.builtin.apt_key:
-    url: https://research.cs.wisc.edu/htcondor/repo/keys/HTCondor-{{ htcondor_version }}-Key
+    url: "{{ htcondor_repo_url }}/keys/HTCondor-{{ htcondor_version }}-Key"
     state: present
 
 - name: Add APT repository for HTCondor
   ansible.builtin.apt_repository:
     repo: 'deb [arch=amd64] {{ htcondor_repo_name_deb }} {{ ansible_distribution_release }} main'
     state: present
-    update_cache: yes
+    update_cache: true
 
 - name: Install condor via package manager
   ansible.builtin.apt:

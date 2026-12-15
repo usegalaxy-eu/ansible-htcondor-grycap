@@ -35,7 +35,7 @@
 - name: Add HTCondor GPG key
   ansible.builtin.rpm_key:
     state: present
-    key: https://research.cs.wisc.edu/htcondor/repo/keys/HTCondor-{{ htcondor_version }}-Key
+    key: "{{ htcondor_repo_url }}/keys/HTCondor-{{ htcondor_version }}-Key"
 
 - name: Add YUM repository for HTCondor
   ansible.builtin.dnf:
@@ -43,12 +43,12 @@
     state: present
 
 - name: Enable extra repositories in RHEL8
-  set_fact:
+  ansible.builtin.set_fact:
     repo_to_enable: "powertools"
   when: ansible_distribution_major_version|int == 8
 
 - name: Enable extra repositories in RHEL9+
-  set_fact:
+  ansible.builtin.set_fact:
     repo_to_enable: "crb"
   when: ansible_distribution_major_version|int >= 9
 
@@ -58,4 +58,4 @@
       - condor
     state: "{{ htcondor_package_install_state }}"
     update_cache: true
-    enablerepo: "{{ repo_to_enable }}"
+    enablerepo: "{{ repo_to_enable | default(omit) }}"
