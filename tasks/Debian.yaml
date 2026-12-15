@@ -22,10 +22,11 @@
 
 - name: Add APT repository for HTCondor
   ansible.builtin.apt_repository:
-    repo: 'deb [arch=amd64] {{ htcondor_repo_url }}/ubuntu/{{ htcondor_version }} {{ ansible_distribution_release }} main'
+    repo: 'deb [arch=amd64] {{ htcondor_repo_name_deb }} {{ ansible_distribution_release }} main'
     state: present
     update_cache: true
 
 - name: Install condor via package manager
   ansible.builtin.apt:
     name: htcondor
+    state: "{{ htcondor_package_install_state }}"

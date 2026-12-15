@@ -13,7 +13,6 @@ galaxy_info:
         - focal
     - name: EL
       version:
-        - 7
         - 8
         - 9
         - 10

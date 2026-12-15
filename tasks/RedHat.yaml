@@ -28,7 +28,7 @@
     key: https://dl.fedoraproject.org/pub/epel/RPM-GPG-KEY-EPEL-{{ ansible_distribution_major_version }}
 
 - name: Add YUM repository for EPEL
-  ansible.builtin.yum:
+  ansible.builtin.dnf:
     name: https://dl.fedoraproject.org/pub/epel/epel-release-latest-{{ ansible_distribution_major_version }}.noarch.rpm
     state: present
 
@@ -38,8 +38,8 @@
     key: "{{ htcondor_repo_url }}/keys/HTCondor-{{ htcondor_version }}-Key"
 
 - name: Add YUM repository for HTCondor
-  ansible.builtin.yum:
-    name: "{{ htcondor_repo_url }}/{{ htcondor_version }}/htcondor-release-current.el{{ ansible_distribution_major_version }}.noarch.rpm"
+  ansible.builtin.dnf:
+    name: "{{ htcondor_repo_name_el }}"
     state: present
 
 - name: Enable extra repositories in RHEL8
@@ -53,9 +53,9 @@
   when: ansible_distribution_major_version|int >= 9
 
 - name: Install condor via package manager
-  ansible.builtin.yum:
+  ansible.builtin.dnf:
     name:
       - condor
-    state: present
+    state: "{{ htcondor_package_install_state }}"
     update_cache: true
     enablerepo: "{{ repo_to_enable | default(omit) }}"
