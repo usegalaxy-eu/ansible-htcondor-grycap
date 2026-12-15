@@ -13,6 +13,10 @@ htcondor_version: 23.x
 
 htcondor_package_install_state: present
 
+htcondor_repo_name_el:
+  "https://htcss-downloads.chtc.wisc.edu/repo/{{ htcondor_version }}/htcondor-release-current.el{{ ansible_distribution_major_version }}.noarch.rpm"
+htcondor_repo_name_deb: "https://htcss-downloads.chtc.wisc.edu/repo/ubuntu/{{ htcondor_version }}"
+
 # Domain config
 # https://htcondor.readthedocs.io/en/latest/users-manual/submitting-a-job.html#submitting-jobs-using-a-shared-file-system
 htcondor_domain: ""
