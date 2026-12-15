@@ -10,6 +10,8 @@
 #   23.0
 #   23.x
 htcondor_version: 23.x
+# use latest for minor version updates; present will just check if the package is installed.
+htcondor_package_install_state: present
 
 htcondor_repo_name_el:
   "https://research.cs.wisc.edu/htcondor/repo/{{ htcondor_version }}/htcondor-release-current.el{{ ansible_distribution_major_version }}.noarch.rpm"

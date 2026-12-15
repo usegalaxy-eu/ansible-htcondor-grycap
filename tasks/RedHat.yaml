@@ -56,6 +56,6 @@
   ansible.builtin.dnf:
     name:
       - condor
-    state: present
+    state: "{{ htcondor_package_install_state }}"
     update_cache: true
     enablerepo: "{{ repo_to_enable | default(omit) }}"

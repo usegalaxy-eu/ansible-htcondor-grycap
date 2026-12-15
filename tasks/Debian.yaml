@@ -29,3 +29,4 @@
 - name: Install condor via package manager
   ansible.builtin.apt:
     name: htcondor
+    state: "{{ htcondor_package_install_state }}"
