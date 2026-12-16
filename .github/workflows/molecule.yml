@@ -1,0 +1,37 @@
+name: Ansible Molecule
+
+on:
+
+  pull_request:
+    branches: [ master ]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+    inputs:
+      scenario:
+        description: Molecule scenario
+        required: false
+        type: choice
+        options:
+          - default
+
+jobs:
+  molecule:
+    name: Molecule
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the codebase
+        uses: actions/checkout@v7
+
+      - name: Setup Ansible Molecule
+        uses: ./.github/actions/setup-molecule
+
+      - name: Run Ansible Molecule
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        run: molecule --base-config molecule/base.yml test --scenario-name "${{ inputs.scenario }}"
+
+      - name: Run Ansible Molecule
+        if: ${{ github.event_name != 'workflow_dispatch' }}
+        run: molecule --base-config molecule/base.yml test
