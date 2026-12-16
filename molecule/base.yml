@@ -29,9 +29,9 @@ platforms:
     cpus: 1
     provider_raw_config_args:
       - storage_pool_name = "molecule"
-  - name: ubuntu-24
-    box: bento/ubuntu-24.04
-    box_version: 202508.03.0
+  - name: ubuntu-22
+    box: generic/ubuntu2204
+    box_version: 4.3.12
     memory: 2048
     cpus: 1
     provider_raw_config_args:
@@ -52,7 +52,7 @@ provisioner:
         ansible_python_interpreter: /usr/bin/python3
       el-10:
         ansible_python_interpreter: /usr/bin/python3
-      ubuntu-24:
+      ubuntu-22:
         ansible_python_interpreter: /usr/bin/python3
 verifier:
   name: ansible
