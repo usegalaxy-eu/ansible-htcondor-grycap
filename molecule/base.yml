@@ -23,15 +23,15 @@ platforms:
     provider_raw_config_args:
       - storage_pool_name = "molecule"
   - name: el-10
-    box: generic/rocky10
-    box_version: 4.3.12
+    box: cloud-image/rocky-10
+    box_version: 10.1.20251116.0
     memory: 2048
     cpus: 1
     provider_raw_config_args:
       - storage_pool_name = "molecule"
   - name: ubuntu-24
-    box: generic/ubuntu2404
-    box_version: 4.3.12
+    box: bento/ubuntu-24.04
+    box_version: 202508.03.0
     memory: 2048
     cpus: 1
     provider_raw_config_args:
